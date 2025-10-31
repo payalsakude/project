@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odd Even Checker</title>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body{
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .box{
+        border: 5px solid;
+        width: 600px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-shadow: 10px 10px 10px #0000008c, -10px -10px 10px;
+    }
+
+    h1{
+        font-size: 3em;
+        margin: 2em;
+        opacity: 1;
+    }
+
+    input{
+        width: 25%;
+        height: 70px;
+        font-size: 3em;
+        padding: 20px 20px;
+        margin: 20px;
+    }
+
+    button{
+        font-size: 3em;
+        padding: 15px 40px;
+        margin: 35px;
+        background: blue;
+        color: #fff;
+        border: none;
+        outline: none;
+        cursor: pointer;
+        transition: 0.2s;
+         }
+
+        button:hover{
+            transform: scale(1.2);
+        }
+</style>
+<body>
+  <div class="box">
+    <h1 id="output"></h1>
+    <label>Enter the number below</label>
+    <input type="text" id="input"/>
+    <button id="subBtn">Submit</button>
+  </div>  
+
+  <script>
+
+    const output = document.getElementById("output");
+    const input = document.getElementById("input");
+    const subBtn = document.getElementById("subBtn");
+
+
+    subBtn.addEventListener("click", function() {
+       const inputValue = input.value.trim();
+
+       if (inputValue === "") {
+        output.textContent = "Enter a number";
+        output.style.opacity = "1";
+        return;
+       }
+
+       const theNum = Number(inputValue);
+       if(isNaN(theNum))  {
+        output.textContent = `${inputValue} is Not a number`;
+        output.style.opacity = "1";
+        return;
+       }
+
+       if (theNum % 2 === 0) {
+        output.textContent = `${theNum} is Even`;
+       } else {
+        output.textContent = `${theNum} is Odd`;
+       }
+
+       output.style.opacity = "1";
+       
+    });
+  </script>
+</body>
+</html>
